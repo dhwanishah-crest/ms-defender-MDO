@@ -906,6 +906,11 @@ if ($SkipFunctionApp.IsPresent) {
                           -ValidationMessage "Use only these values, comma-separated: informational, low, medium, high."
     $advancedFaParams['AlertsSeverity'] = (($sevInput -split ',') | ForEach-Object { $_.Trim().ToLower() }) -join ', '
     Write-Host ""
+    $guid = '[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}'
+    $policyInput = Read-Text -Prompt "Alert policy IDs to process (comma-separated; 'all' = no filter)" -Default "all" `
+                             -ValidationPattern "^\s*(all|$guid(\s*,\s*$guid)*)\s*$" `
+                             -ValidationMessage "Enter 'all' or comma-separated alert policy GUIDs."
+    if ($policyInput.Trim() -ne 'all') { $advancedFaParams['AlertPolicyIds'] = $policyInput.Trim() }
     $rgx = Read-Host "  URL exclusion regex - skip URLs matching (comma-separated; blank = none)"
     if (-not [string]::IsNullOrWhiteSpace($rgx)) { $advancedFaParams['URLExclusionRegex'] = $rgx }
   }

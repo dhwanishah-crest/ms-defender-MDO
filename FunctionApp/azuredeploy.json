@@ -267,6 +267,13 @@
       "metadata": {
         "description": "Only alerts with the specified severity levels will be processed. Enter severity levels separated by commas (e.g., informational, low, medium, high)."
       }
+    },
+    "AlertPolicyIds": {
+      "type": "string",
+      "defaultValue": "",
+      "metadata": {
+        "description": "Optional. Only alerts raised by these alert policy IDs are processed. Comma separated GUIDs, e.g. 34116cef-7761-4cdf-a30b-5aa944d93d74. Leave empty to process all alerts."
+      }
     }
   },
   "variables": {
@@ -539,6 +546,10 @@
             {
               "name": "AlertsSeverity",
               "value": "[parameters('AlertsSeverity')]"
+            },
+            {
+              "name": "AlertPolicyIds",
+              "value": "[parameters('AlertPolicyIds')]"
             }
           ]
         }
