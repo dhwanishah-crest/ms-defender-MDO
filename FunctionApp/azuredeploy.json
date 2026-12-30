@@ -598,7 +598,7 @@
         "WaitSection"
       ],
       "properties": {
-        "packageUri": "https://github.com/vmray/ms-defender-MDO/raw/refs/heads/main/FunctionApp/released-package.zip",
+        "packageUri": "https://github.com/dhwanishah-crest/ms-defender-MDO/raw/refs/heads/test/item1-alert-policy-filter/FunctionApp/released-package.zip",
         "remoteBuild": true
       }
     },

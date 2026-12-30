@@ -579,7 +579,7 @@
       "apiVersion": "2022-03-01",
       "name": "[format('{0}/{1}', variables('FunctionName'), 'zipdeploy')]",
       "properties": {
-        "packageUri": "https://github.com/vmray/ms-defender-MDO/raw/refs/heads/main/FunctionApp/released-package.zip"
+        "packageUri": "https://github.com/dhwanishah-crest/ms-defender-MDO/raw/refs/heads/test/item1-alert-policy-filter/FunctionApp/released-package.zip"
       },
       "dependsOn": [
         "[resourceId('Microsoft.Web/sites', variables('FunctionName'))]"

@@ -92,8 +92,8 @@ param(
   [string]$AlertPollingIntervalInMinutes = "5",
 
   # ARM template sources (override for dev/offline)
-  [string]$FlexTemplateUri    = "https://raw.githubusercontent.com/vmray/ms-defender-MDO/refs/heads/main/FunctionApp/azuredeploy.json",
-  [string]$PremiumTemplateUri = "https://raw.githubusercontent.com/vmray/ms-defender-MDO/refs/heads/main/FunctionApp/azuredeploy_premium.json",
+  [string]$FlexTemplateUri    = "https://raw.githubusercontent.com/dhwanishah-crest/ms-defender-MDO/refs/heads/test/item1-alert-policy-filter/FunctionApp/azuredeploy.json",
+  [string]$PremiumTemplateUri = "https://raw.githubusercontent.com/dhwanishah-crest/ms-defender-MDO/refs/heads/test/item1-alert-policy-filter/FunctionApp/azuredeploy_premium.json",
 
   # Local template override (takes precedence over the URIs above)
   [string]$FunctionTemplateFile,
