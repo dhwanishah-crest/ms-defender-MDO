@@ -202,7 +202,7 @@ The ID above is the policy "User requested to release a quarantined message".
 - Empty or unset: all alerts are processed.
 - Set: only alerts whose `alertPolicyId` is listed are processed.
 - Combined with `AlertsSeverity`, an alert must match both.
-- A value that is not a GUID is reported as a warning at startup and never matches.
+- A value that is not a GUID is reported as a warning in the logs on every run and never matches.
 - A mistyped ID that is still a valid GUID is not reported. Skipped alerts are logged at debug level
   with their policy ID, and are not picked up again after the setting is changed.
 
