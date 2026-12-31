@@ -200,7 +200,7 @@ AlertPolicyIds = ["34116cef-7761-4cdf-a30b-5aa944d93d74", "<another policy id>"]
 The ID above is the policy "User requested to release a quarantined message".
 
 - Empty or unset: all alerts are processed.
-- Set: only alerts whose `alertPolicyId` is listed are processed.
+- Set: only alerts whose alert policy ID is listed are processed. The connector reads `alertPolicyId` from the Microsoft Graph alert and, when that is empty, `detectorId`, which is where Graph can return the policy ID for MDO alerts.
 - Combined with `AlertsSeverity`, an alert must match both.
 - A value that is not a GUID is reported as a warning in the logs on every run and never matches.
 - A mistyped ID that is still a valid GUID is not reported. Skipped alerts are logged at debug level
