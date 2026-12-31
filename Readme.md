@@ -202,11 +202,9 @@ The ID above is the policy "User requested to release a quarantined message".
 - Empty or unset: all alerts are processed.
 - Set: only alerts whose `alertPolicyId` is listed are processed.
 - Combined with `AlertsSeverity`, an alert must match both.
-- A value that is not a GUID is reported as a warning in the logs and never matches.
-- Microsoft provides no lookup the connector can use to verify that a well-formed ID exists. When no
-  alert matches, the logs list the policy IDs that were seen, so a mistyped ID can be spotted.
-- Alerts skipped by the filter are not picked up again after the setting is changed. Their IDs are
-  logged at debug level.
+- A value that is not a GUID is reported as a warning at startup and never matches.
+- A mistyped ID that is still a valid GUID is not reported. Skipped alerts are logged at debug level
+  with their policy ID, and are not picked up again after the setting is changed.
 
 ### URL Exclusion Regex examples
 
@@ -273,7 +271,7 @@ invalid, which is the quickest way to confirm the setting is being applied as in
 
 | Version        | Release Date | Release Notes
 |:---------------|:-------------|:---------------- |
-| 1.0.6          | `30-12-2026` | <ul><li>Improvement: Added the `Alert Policy Ids` setting to process only the alerts of chosen alert policies.</li><li>Bug fix: all result pages of the Defender alert query are now processed, and the last run time is only advanced after they were all read.</li></ul> |
+| 1.0.6          | `30-12-2026` | <ul><li>Improvement: Added the `Alert Policy Ids` setting to process only the alerts of chosen alert policies.</li></ul> |
 | 1.0.5          | `27-08-2026` | <ul><li>Added an automated deployment option: the interactive PowerShell script `Scripts/Deploy-VMRayMDOConnector.ps1` automates the App Registration and Function App deployment, as an alternative to the manual Azure Portal steps. See [docs/AUTOMATED-DEPLOYMENT.md](docs/AUTOMATED-DEPLOYMENT.md) for the full guide.</li><li>Bug fix: surrounding whitespace is now trimmed from each `URL Exclusion Regex` entry. Previously a value written as `pattern1, pattern2` gave the second pattern a literal leading space, so it could never match a URL.</li><li>Improvement: an invalid `URL Exclusion Regex` entry is now written to the Function App logs and skipped, leaving the remaining patterns and the alert processing working. Previously one bad pattern interrupted evidence collection for the alert.</li><li>Rewrote the `URL Exclusion Regex` documentation with worked examples, and clarified that the setting takes regular expressions rather than wildcards.</li></ul> |
 | 1.0.4          | `04-05-2026` | <ul><li>Improvement: Added option to also append VMRay enrichment comments to the parent Defender incident (controlled by `Add Comments To Incident`). Includes per-incident dedup to avoid repeated posts across multiple alerts of the same incident.</li></ul> |
 | 1.0.3          | `27-02-2026` | <ul><li>Improvement: Analyse email attachment related to User Reported Phishing or Junk MDO alerts.</li><li>Improvement: Whitelist URLs with Regex.</li><li>Improvement: Configurable number of days for email in KQL query: first query with 24 hours, retry with configured email age.</li><li>Add Alert ID tags to submissions.</li><li>Improvement: Filter submissions by severity.</li></ul> |

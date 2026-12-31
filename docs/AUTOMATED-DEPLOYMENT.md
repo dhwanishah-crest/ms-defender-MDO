@@ -124,7 +124,7 @@ You'll be asked (in order):
 | Log Analytics workspace | Pick one from the list, or paste a full `/subscriptions/.../workspaces/...` Resource ID. |
 | VMRay Base URL | **1** `https://eu.cloud.vmray.com`, **2** `https://us.cloud.vmray.com`, or **3** to enter your own. |
 | VMRay API Key | Paste your VMRay connector API key (input hidden; required). |
-| Configure advanced connector settings? | Press Enter for **No** (sensible defaults). Choose **Yes** to set polling interval, resubmit window, indicators, tags, comments, URP attachment analysis, verdict, alert severities, alert policy IDs, and URL exclusion regex. |
+| Configure advanced connector settings? | Press Enter for **No** (sensible defaults). Choose **Yes** to set polling interval, resubmit window, indicators, tags, comments, URP attachment analysis, verdict, alert severities, and URL exclusion regex. |
 | Proceed with Function App deployment? | Press Enter to confirm. |
 
 A Flex or Premium Function App deploy can take several minutes with little console output while Kudu unpacks the package — this is normal, don't cancel.
